@@ -1,0 +1,7 @@
+LIBRARY "FolderSyncAddIn"
+
+EXPORTS
+GetClassObject
+DestroyObject
+GetClassNames
+SetPlatformCapabilities

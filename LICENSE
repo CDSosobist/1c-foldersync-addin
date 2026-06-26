@@ -1,0 +1,10 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+This project includes code based on Infactum/addin-template (AGPL-3.0).
+
+Component sources in this repository are licensed under AGPL-3.0.
+When embedded in 1C configurations as an external component, AGPL applies
+to the component itself, not necessarily to the whole configuration.
+
+See https://www.gnu.org/licenses/agpl-3.0.html

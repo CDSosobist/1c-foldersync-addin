@@ -1,0 +1,41 @@
+name: Build
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux .so
+        run: |
+          chmod +x scripts/build-linux.sh
+          ./scripts/build-linux.sh
+          mkdir -p bin/linux
+          cp build/bin/libFolderSyncAddIn.so bin/linux/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64
+          path: bin/linux/libFolderSyncAddIn.so
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64 -DCASE_INSENSITIVE=ON -DOUT_PARAMS=ON
+      - name: Build DLL
+        run: cmake --build build --config Release
+      - name: Copy artifact
+        run: |
+          New-Item -ItemType Directory -Force -Path bin/windows | Out-Null
+          Copy-Item build/Release/FolderSyncAddIn.dll bin/windows/FolderSyncAddIn64.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: bin/windows/FolderSyncAddIn64.dll

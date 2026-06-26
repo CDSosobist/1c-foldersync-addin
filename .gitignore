@@ -1,0 +1,17 @@
+build/
+cmake-build-*/
+.toolchain/
+.vscode/
+.idea/
+*.user
+*.suo
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# Keep release binaries
+!bin/
